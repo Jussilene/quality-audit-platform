@@ -1,0 +1,9 @@
+.git
+.gitlab
+.env
+data/
+credentials*.json
+google-oauth-client.json
+__pycache__/
+*.pyc
+*.bat

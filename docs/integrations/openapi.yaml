@@ -1,0 +1,222 @@
+openapi: 3.1.0
+info:
+  title: QualivIA Integration API
+  version: 1.0.0
+  summary: Envio de atendimentos, reuniões, ligações e arquivos para auditoria automática no QualivIA.
+  description: |
+    API de entrada do QualivIA (JVR Soluções). A empresa é identificada pela CHAVE usada na autenticação,
+    nunca por campos do corpo. Todos os envios são assíncronos: a resposta traz um job; consulte o job até
+    o status final e depois a auditoria.
+    Idempotência: o par (tipo, external_id) identifica o registro. Reenviar o mesmo conteúdo devolve o job
+    existente (200, duplicate=true). Conteúdo alterado gera uma nova versão da auditoria (202).
+servers:
+  - url: https://SEU-DOMINIO/api/v1
+    description: Servidor do QualivIA (substitua pelo endereço da sua instalação)
+security:
+  - bearerAuth: []
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      description: "Chave criada em Configurações › Integrações e conexões › API QualivIA (formato qvk_<empresa>_<segredo>)."
+  schemas:
+    Error:
+      type: object
+      properties:
+        error:
+          type: object
+          properties:
+            code: {type: string, examples: [unauthorized, forbidden, invalid_payload, invalid_json, rate_limited, payload_too_large, not_found, invalid_file, upload_forbidden, tenant_suspended, internal_error]}
+            message: {type: string}
+          required: [code, message]
+    Message:
+      type: object
+      required: [sender_type, text]
+      properties:
+        external_id: {type: string}
+        sender_type: {type: string, enum: [customer, employee, bot, system, internal], description: "internal (nota interna) é descartada antes da auditoria."}
+        sender_name: {type: string}
+        timestamp: {type: string, format: date-time}
+        text: {type: string}
+    Conversation:
+      type: object
+      required: [external_id, messages]
+      properties:
+        external_id: {type: string, maxLength: 200}
+        type: {type: string, enum: [chat, whatsapp], default: chat}
+        source: {type: string, description: "Nome do sistema de origem (ex.: sistema_cliente)."}
+        employee_external_id: {type: string}
+        employee_name: {type: string, description: "Se o vínculo ainda não existir, cria/associa o analista com este nome."}
+        department_external_id: {type: string, description: "Se igual ao nome de um setor existente, o analista novo entra nesse setor."}
+        customer_name: {type: string}
+        title: {type: string}
+        started_at: {type: string, format: date-time}
+        ended_at: {type: string, format: date-time}
+        status: {type: string}
+        tags: {type: array, items: {type: string}}
+        csat: {type: [number, "null"]}
+        transfers: {type: integer}
+        template_id: {type: string, description: "Modelo de auditoria (padrão: atendimento)."}
+        mask_pii: {type: boolean, default: true, description: "Mascara e-mails, telefones, CPF e CNPJ antes da IA."}
+        messages: {type: array, maxItems: 5000, items: {$ref: '#/components/schemas/Message'}}
+    Segment:
+      type: object
+      required: [text]
+      properties:
+        speaker: {type: string}
+        start_seconds: {type: number}
+        text: {type: string}
+    Meeting:
+      type: object
+      required: [external_id]
+      description: Envie "segments" (falas com tempo) ou "transcript" (texto completo).
+      properties:
+        external_id: {type: string}
+        title: {type: string}
+        employee_external_id: {type: string}
+        employee_name: {type: string}
+        department_external_id: {type: string}
+        participants: {type: array, items: {type: string}}
+        started_at: {type: string, format: date-time}
+        duration_seconds: {type: integer}
+        template_id: {type: string}
+        transcript: {type: string, maxLength: 400000}
+        segments: {type: array, items: {$ref: '#/components/schemas/Segment'}}
+        mask_pii: {type: boolean, default: true}
+    Call:
+      allOf:
+        - $ref: '#/components/schemas/Meeting'
+      description: Ligação. Sem transcrição/segmentos, o registro fica como "sem conteúdo avaliável" (metadados não geram nota).
+    Job:
+      type: object
+      properties:
+        id: {type: string}
+        source: {type: string}
+        kind: {type: string, enum: [chat, whatsapp, meeting, call]}
+        external_id: {type: string}
+        status: {type: string, enum: [na_fila, processando, auditada, sem_conteudo, aguardando_ia, aguardando_upload, aguardando_transcricao, erro]}
+        meeting_id: {type: [string, "null"]}
+        error: {type: [string, "null"]}
+        created: {type: string, format: date-time}
+        updated: {type: string, format: date-time}
+    JobResponse:
+      type: object
+      properties:
+        job: {$ref: '#/components/schemas/Job'}
+        duplicate: {type: boolean}
+  responses:
+    Error401: {description: Chave ausente, inválida, vencida ou revogada, content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+    Error403: {description: Chave sem a permissão necessária ou empresa suspensa, content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+    Error400: {description: Payload inválido, content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+    Error429: {description: Mais de 120 requisições por minuto na mesma chave, content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+paths:
+  /ingestion/conversations:
+    post:
+      summary: Enviar atendimento de chat ou WhatsApp (permissão ingest:write)
+      requestBody: {required: true, content: {application/json: {schema: {$ref: '#/components/schemas/Conversation'}}}}
+      responses:
+        '202': {description: Recebido e na fila, content: {application/json: {schema: {$ref: '#/components/schemas/JobResponse'}}}}
+        '200': {description: Conteúdo idêntico já recebido (sem nova auditoria), content: {application/json: {schema: {$ref: '#/components/schemas/JobResponse'}}}}
+        '400': {$ref: '#/components/responses/Error400'}
+        '401': {$ref: '#/components/responses/Error401'}
+        '403': {$ref: '#/components/responses/Error403'}
+        '413': {description: Corpo acima de 10 MB}
+        '429': {$ref: '#/components/responses/Error429'}
+  /ingestion/meetings:
+    post:
+      summary: Enviar reunião com transcrição (permissão ingest:write)
+      requestBody: {required: true, content: {application/json: {schema: {$ref: '#/components/schemas/Meeting'}}}}
+      responses:
+        '202': {description: Na fila, content: {application/json: {schema: {$ref: '#/components/schemas/JobResponse'}}}}
+        '200': {description: Duplicado}
+        '400': {$ref: '#/components/responses/Error400'}
+        '401': {$ref: '#/components/responses/Error401'}
+  /ingestion/calls:
+    post:
+      summary: Enviar ligação (permissão ingest:write)
+      requestBody: {required: true, content: {application/json: {schema: {$ref: '#/components/schemas/Call'}}}}
+      responses:
+        '202': {description: Na fila, content: {application/json: {schema: {$ref: '#/components/schemas/JobResponse'}}}}
+        '400': {$ref: '#/components/responses/Error400'}
+  /ingestion/files:
+    post:
+      summary: Criar envio de arquivo (áudio, vídeo ou transcrição) com link assinado de uso único (15 min)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [filename, size, external_id]
+              properties:
+                filename: {type: string, description: "Extensões: .txt .vtt .srt .pdf .docx .mp4 .mov .webm .mkv .mp3 .wav .m4a"}
+                size: {type: integer, maximum: 2147483648, description: Tamanho exato em bytes}
+                type: {type: string, enum: [meeting, call], default: meeting}
+                external_id: {type: string}
+                employee_external_id: {type: string}
+                employee_name: {type: string}
+                title: {type: string}
+                started_at: {type: string, format: date-time}
+      responses:
+        '201':
+          description: Link de envio criado
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  job_id: {type: string}
+                  upload_url: {type: string, description: "Caminho relativo; envie com PUT e o arquivo no corpo."}
+                  method: {type: string, const: PUT}
+                  expires_in: {type: integer}
+                  max_bytes: {type: integer}
+        '400': {$ref: '#/components/responses/Error400'}
+  /uploads/{token}:
+    put:
+      summary: Enviar o arquivo (sem cabeçalho Authorization; o link é a autorização)
+      security: []
+      parameters: [{name: token, in: path, required: true, schema: {type: string}}]
+      requestBody: {required: true, content: {application/octet-stream: {schema: {type: string, format: binary}}}}
+      responses:
+        '202': {description: Arquivo recebido; processamento iniciado (ou aguardando transcrição)}
+        '400': {description: Tamanho diferente do informado ou conteúdo inválido}
+        '403': {description: Link inválido, já usado ou vencido}
+  /ingestion/jobs:
+    get:
+      summary: Listar jobs (permissão ingest:read)
+      parameters:
+        - {name: limit, in: query, schema: {type: integer, minimum: 1, maximum: 100, default: 50}}
+        - {name: cursor, in: query, schema: {type: string}}
+      responses:
+        '200':
+          description: Página de jobs
+          content: {application/json: {schema: {type: object, properties: {data: {type: array, items: {$ref: '#/components/schemas/Job'}}, next_cursor: {type: [string, "null"]}}}}}
+  /ingestion/jobs/{id}:
+    get:
+      summary: Consultar um job (permissão ingest:read)
+      parameters: [{name: id, in: path, required: true, schema: {type: string}}]
+      responses:
+        '200': {description: Job, content: {application/json: {schema: {type: object, properties: {job: {$ref: '#/components/schemas/Job'}}}}}}
+        '404': {description: Não encontrado (inclui jobs de outra empresa)}
+  /audits/{id}:
+    get:
+      summary: Consultar a auditoria gerada (id = meeting_id do job; permissão ingest:read)
+      parameters: [{name: id, in: path, required: true, schema: {type: string}}]
+      responses:
+        '200': {description: Auditoria com nota, cobertura, critérios (nota 0/1/2 ou null), evidências, parecer, pontos fortes e de melhoria}
+        '404': {description: Não encontrada}
+  /integrations/status:
+    get:
+      summary: Testar a chave e ver o resumo da integração (permissão ingest:read)
+      responses:
+        '200': {description: Empresa, permissões da chave, contagem de jobs por status, IA e transcrição disponíveis}
+        '401': {$ref: '#/components/responses/Error401'}
+  /records/{type}/{external_id}:
+    delete:
+      summary: Excluir um registro enviado e sua auditoria (permissão records:delete)
+      parameters:
+        - {name: type, in: path, required: true, schema: {type: string, enum: [chat, whatsapp, meeting, call]}}
+        - {name: external_id, in: path, required: true, schema: {type: string}}
+      responses:
+        '200': {description: Quantidade de registros excluídos}

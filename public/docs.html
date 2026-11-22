@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documentação · QualivIA</title>
+<link rel="icon" href="/favicon.ico">
+<script src="/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root, [data-theme="light"] {
+  --bg: #f0f4fa; --surface: #ffffff; --surface-2: #f6f8fc; --border: #dfe6f1; --line: #e9eef6;
+  --ink: #0f1d33; --muted: #5e6b82; --faint: #93a0b6;
+  --brand: #164d8e; --brand-2: #051847; --gold: #d4a53c; --brand-soft: #e2ecf9; --brand-text: #123f78;
+  --grad: linear-gradient(135deg, #0d2f63 0%, #051847 100%);
+  --side: linear-gradient(180deg, #091c35 0%, #0b1e38 100%); --side-ink: #c9d5e6; --side-faint: #7d8fab;
+  --code-bg: #0b1730; --code-ink: #dbe6f7;
+  --ok: #0f8a5f; --ok-soft: #e3f6ee; --mid: #b26b00; --mid-soft: #fdf3e1; --bad: #c2414b; --bad-soft: #fde8ea;
+  --shadow: 0 1px 2px rgba(15,29,51,.04), 0 3px 10px rgba(15,29,51,.06);
+}
+[data-theme="dark"] {
+  --bg: #07101f; --surface: #0e1a2e; --surface-2: #122038; --border: #1e2d47; --line: #172540;
+  --ink: #e6ecf7; --muted: #9aa8c0; --faint: #66748e;
+  --brand: #5b9bff; --brand-2: #2563c9; --gold: #e3b552; --brand-soft: #14284a; --brand-text: #9cc2ff;
+  --grad: linear-gradient(135deg, #2b6cd0 0%, #133c80 100%);
+  --side: linear-gradient(180deg, #050d1b 0%, #081429 100%); --side-ink: #c2cee2; --side-faint: #6d7f9c;
+  --code-bg: #050c1a; --code-ink: #d6e2f5;
+  --ok: #3fcf95; --ok-soft: #0f2a22; --mid: #f0b54d; --mid-soft: #2c2312; --bad: #f08a93; --bad-soft: #2e1519;
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 3px 10px rgba(0,0,0,.25);
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 24px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15.5px/1.7 Inter, 'Segoe UI', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: var(--brand); text-decoration: none; } a:hover { text-decoration: underline; }
+code { font-family: ui-monospace, Consolas, monospace; font-size: 13px; background: var(--brand-soft); color: var(--brand-text); padding: 1px 6px; border-radius: 6px; word-break: break-word; }
+.layout { display: grid; grid-template-columns: 290px minmax(0, 1fr); min-height: 100vh; }
+/* Barra lateral */
+aside { background: var(--side); color: var(--side-ink); position: sticky; top: 0; height: 100vh; overflow-y: auto; padding: 22px 16px 40px; scrollbar-width: thin; scrollbar-color: #2a3c5c transparent; }
+.brand { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 0 6px 16px; border-bottom: 1px solid rgba(255,255,255,.08); margin-bottom: 14px; }
+.brand img { height: 42px; }
+.brand span { font-size: 12px; color: var(--gold); letter-spacing: 2px; font-weight: 700; text-transform: uppercase; }
+.search { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.06); color: #fff; font: inherit; font-size: 14px; outline: none; margin-bottom: 10px; }
+.search::placeholder { color: var(--side-faint); }
+.search:focus { border-color: var(--gold); }
+.navgroup { margin-top: 14px; }
+.navgroup h4 { margin: 0 0 4px; padding: 0 10px; font-size: 11px; letter-spacing: 1.6px; text-transform: uppercase; color: var(--gold); }
+.navgroup a { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 8px; color: var(--side-ink); font-size: 14px; line-height: 1.35; }
+.navgroup a:hover { background: rgba(255,255,255,.06); text-decoration: none; }
+.navgroup a.active { background: rgba(212,165,60,.16); color: #fff; box-shadow: inset 3px 0 0 var(--gold); }
+.navgroup a .dot { width: 18px; height: 18px; border-radius: 5px; flex: none; display: grid; place-items: center; }
+.navgroup a .dot svg { width: 11px; height: 11px; }
+.back { display: block; margin-top: 18px; padding: 10px; border-radius: 10px; text-align: center; background: rgba(255,255,255,.06); color: #fff; font-weight: 600; font-size: 14px; }
+/* Conteúdo */
+main { padding: 36px clamp(16px, 4vw, 56px) 80px; max-width: 1080px; }
+.topbar { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 8px; }
+.btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.btn:hover { border-color: var(--brand); text-decoration: none; }
+.btn.primary { background: var(--grad); color: #fff; border-color: transparent; }
+.menu-btn { display: none; }
+.hero { background: var(--grad); color: #fff; border-radius: 20px; padding: 36px clamp(20px, 4vw, 44px); position: relative; overflow: hidden; box-shadow: 0 20px 40px -20px rgba(5,24,71,.6); }
+.hero::after { content: ''; position: absolute; right: -60px; top: -60px; width: 260px; height: 260px; border-radius: 50%; background: radial-gradient(circle, rgba(212,165,60,.35), transparent 70%); }
+.hero .eyebrow { color: var(--gold); font-weight: 700; letter-spacing: 2px; font-size: 12px; text-transform: uppercase; }
+.hero h1 { margin: 8px 0 10px; font-size: clamp(26px, 4vw, 38px); line-height: 1.15; letter-spacing: -.5px; }
+.hero p { margin: 0; max-width: 680px; color: #d7e2f3; font-size: 16.5px; }
+.hero .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; position: relative; z-index: 1; }
+.hero .chips a { background: rgba(255,255,255,.12); color: #fff; padding: 7px 14px; border-radius: 999px; font-size: 14px; font-weight: 600; border: 1px solid rgba(255,255,255,.18); }
+.hero .chips a:hover { background: rgba(255,255,255,.2); text-decoration: none; }
+section { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 28px clamp(18px, 3vw, 34px); margin-top: 22px; box-shadow: var(--shadow); }
+section h2 { margin: 0 0 6px; font-size: 24px; letter-spacing: -.3px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+section h3 { margin: 26px 0 8px; font-size: 17px; }
+section > p.lead { color: var(--muted); margin: 0 0 14px; font-size: 16px; }
+.part-title { margin: 46px 0 0; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); font-weight: 800; display: flex; align-items: center; gap: 10px; }
+.part-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+.logo { width: 44px; height: 44px; border-radius: 12px; display: inline-grid; place-items: center; flex: none; box-shadow: 0 4px 12px rgba(15,23,42,.14); }
+.logo svg { width: 24px; height: 24px; }
+.logo.img { background: #fff; border: 1px solid var(--border); padding: 6px; } .logo.img img { width: 100%; height: 100%; object-fit: contain; }
+.badge { font-size: 12.5px; font-weight: 700; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+.badge.ok { background: var(--ok-soft); color: var(--ok); } .badge.mid { background: var(--mid-soft); color: var(--mid); } .badge.info { background: var(--brand-soft); color: var(--brand-text); }
+.simple { background: linear-gradient(135deg, rgba(212,165,60,.12), rgba(212,165,60,.04)); border: 1px solid rgba(212,165,60,.35); border-radius: 14px; padding: 14px 18px; margin: 14px 0; }
+.simple b.t { display: block; color: var(--gold); font-size: 12px; letter-spacing: 1.6px; text-transform: uppercase; margin-bottom: 2px; }
+.note { border-left: 4px solid var(--brand); background: var(--brand-soft); border-radius: 0 12px 12px 0; padding: 12px 16px; margin: 14px 0; }
+.warn { border-left: 4px solid var(--mid); background: var(--mid-soft); border-radius: 0 12px 12px 0; padding: 12px 16px; margin: 14px 0; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 14px 0; }
+.box { border: 1px solid var(--border); border-radius: 14px; padding: 16px; background: var(--surface-2); }
+.box h4 { margin: 0 0 6px; font-size: 15.5px; }
+.box p { margin: 0; color: var(--muted); font-size: 14.5px; }
+ol.steps { counter-reset: s; list-style: none; padding: 0; margin: 12px 0; }
+ol.steps > li { counter-increment: s; position: relative; padding: 2px 0 14px 46px; }
+ol.steps > li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%; background: var(--grad); color: #fff; font-weight: 800; font-size: 14px; display: grid; place-items: center; }
+ol.steps > li:not(:last-child)::after { content: ''; position: absolute; left: 14px; top: 34px; bottom: 2px; width: 2px; background: var(--line); }
+ul.check { list-style: none; padding: 0; margin: 10px 0; }
+ul.check li { padding-left: 28px; position: relative; margin: 6px 0; }
+ul.alert { list-style: none; padding: 0; margin: 10px 0; } ul.alert li { padding-left: 28px; position: relative; margin: 6px 0; }
+ul.alert li::before { content: '!'; position: absolute; left: 0; top: 0; width: 20px; height: 20px; border-radius: 50%; background: var(--mid-soft); color: var(--mid); font-weight: 800; font-size: 12px; display: grid; place-items: center; margin-top: 3px; }
+ul.check li::before { content: '✓'; position: absolute; left: 0; top: 0; width: 20px; height: 20px; border-radius: 50%; background: var(--ok-soft); color: var(--ok); font-weight: 800; font-size: 12px; display: grid; place-items: center; margin-top: 3px; }
+table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14.5px; }
+th { text-align: left; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); background: var(--surface-2); }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.tablewrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; }
+.tablewrap table { margin: 0; }
+pre { position: relative; background: var(--code-bg); color: var(--code-ink); border-radius: 14px; padding: 18px 18px; overflow-x: auto; font: 13px/1.6 ui-monospace, Consolas, monospace; margin: 12px 0; }
+pre .copy { position: absolute; top: 8px; right: 8px; background: rgba(255,255,255,.08); color: #fff; border: 1px solid rgba(255,255,255,.15); border-radius: 8px; padding: 4px 10px; font: 600 12px Inter, sans-serif; cursor: pointer; }
+pre .copy:hover { background: rgba(255,255,255,.16); }
+pre .k { color: #f0cd78; } pre .s { color: #8fd3a8; } pre .c { color: #7f93b3; }
+details { border: 1px solid var(--border); border-radius: 12px; margin: 12px 0; background: var(--surface-2); }
+details summary { cursor: pointer; padding: 12px 16px; font-weight: 700; list-style: none; display: flex; align-items: center; gap: 8px; }
+details summary::before { content: '▸'; color: var(--brand); transition: transform .15s; }
+details[open] summary::before { transform: rotate(90deg); }
+details > div { padding: 0 16px 14px; }
+.tag { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: var(--surface-2); border: 1px solid var(--border); color: var(--muted); margin: 2px 4px 2px 0; }
+.method { font: 700 12px ui-monospace, monospace; padding: 2px 8px; border-radius: 6px; color: #fff; }
+.method.post { background: #0f8a5f; } .method.get { background: #164d8e; } .method.put { background: #b26b00; } .method.del { background: #c2414b; }
+.found { outline: 3px solid var(--gold); outline-offset: 4px; }
+.empty-search { display: none; color: var(--side-faint); font-size: 13px; padding: 6px 10px; }
+footer { color: var(--faint); font-size: 13px; text-align: center; margin-top: 40px; }
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  aside { position: fixed; inset: 0 auto 0 0; width: 300px; z-index: 20; transform: translateX(-105%); transition: transform .2s; box-shadow: 0 0 40px rgba(0,0,0,.4); }
+  aside.open { transform: none; }
+  .menu-btn { display: inline-flex; margin-right: auto; }
+}
+@media print { aside, .topbar { display: none; } .layout { display: block; } section { break-inside: avoid; box-shadow: none; } }
+</style>
+</head>
+<body>
+<div class="layout">
+<aside id="side">
+  <div class="brand"><img src="/logo-light.png" alt="QualivIA" onerror="this.src='/logo.png'"><span>Documentação</span></div>
+  <input class="search" id="search" type="search" placeholder="Buscar: Digisac, chave, erro 401…" aria-label="Buscar na documentação">
+  <div class="empty-search" id="noResults">Nada encontrado. Tente outra palavra.</div>
+  <nav id="nav"></nav>
+  <a class="back" href="/">← Voltar ao QualivIA</a>
+</aside>
+<main>
+  <div class="topbar"><button class="btn menu-btn" id="menuBtn">☰ Tópicos</button><button class="btn" id="themeBtn">◐ Tema</button><button class="btn" onclick="print()">⎙ Imprimir / PDF</button></div>
+
+  <div class="hero" id="inicio">
+    <div class="eyebrow">Central de integrações</div>
+    <h1>Conecte seus atendimentos e o QualivIA audita sozinho</h1>
+    <p>Aqui está tudo o que você precisa para trazer conversas de chat e WhatsApp, ligações e reuniões para a auditoria automática, com os critérios e o prompt de IA da sua empresa. Cada tópico tem uma explicação simples (para quem não é da área de tecnologia) e os detalhes técnicos (para quem vai configurar).</p>
+    <div class="chips"><a href="#caminhos">Qual caminho escolher?</a><a href="#passo-a-passo">Conectar em 5 passos</a><a href="#digisac">Digisac</a><a href="#qualivia-api">API QualivIA</a><a href="#problemas">Algo deu errado</a></div>
+  </div>
+
+  <div class="part-title">Comece aqui</div>
+
+  <section id="como-funciona" data-group="Comece aqui" data-title="Como funciona">
+    <h2>Como funciona</h2>
+    <p class="lead">O QualivIA busca (ou recebe) as conversas, organiza, identifica o atendente e audita com a sua régua de qualidade.</p>
+    <ol class="steps">
+      <li><b>Captura.</b> As conversas chegam de uma plataforma conectada (Digisac, Zendesk, Zoom…), da API QualivIA ou de arquivos enviados.</li>
+      <li><b>Organização.</b> Cada mensagem é colocada em ordem, com horário e quem falou (cliente, atendente ou robô). Notas internas são retiradas e dados pessoais (e-mail, telefone, CPF, CNPJ) são mascarados.</li>
+      <li><b>Atendente certo.</b> O sistema descobre quem atendeu e liga ao analista do QualivIA. Se não conseguir, a auditoria fica como “Sem responsável identificado” para você associar com um clique; o QualivIA lembra da associação.</li>
+      <li><b>Auditoria.</b> A IA avalia com o <b>modelo de auditoria</b> escolhido: os critérios, os pesos e o prompt da sua empresa. Cada nota vem com o trecho da conversa que a justifica.</li>
+      <li><b>Resultado.</b> A auditoria aparece no quadro, nos relatórios, no espelho do analista e no Excel, como as demais.</li>
+    </ol>
+  </section>
+
+  <section id="caminhos" data-group="Comece aqui" data-title="Qual caminho escolher">
+    <h2>Qual caminho escolher?</h2>
+    <p class="lead">Existem três formas de trazer os dados. Você pode usar mais de uma ao mesmo tempo.</p>
+    <div class="grid2">
+      <div class="box"><h4>1. Conectar uma plataforma <span class="badge ok">mais fácil</span></h4><p>Você cola no QualivIA a chave (token) da plataforma que a equipe já usa, como Digisac, Zendesk ou Zoom. O QualivIA <b>vai buscar</b> as conversas sozinho, no horário que você escolher. Não precisa de programador.</p></div>
+      <div class="box"><h4>2. API QualivIA <span class="badge info">para sistemas próprios</span></h4><p>O <b>seu sistema envia</b> as conversas para o QualivIA usando a <b>nossa chave</b>. Ideal quando a empresa tem sistema próprio ou um programador, ou usa ferramentas de automação (n8n, Make, Zapier).</p></div>
+      <div class="box"><h4>3. API Personalizada</h4><p>O QualivIA <b>consulta a API do seu sistema</b> e você informa, campo a campo, onde estão as mensagens. Útil para sistemas que têm API mas não estão no catálogo.</p></div>
+    </div>
+    <h3>Usar a chave da plataforma ou a chave do QualivIA?</h3>
+    <div class="simple"><b class="t">Em palavras simples</b>
+      <b>Chave da plataforma</b> (caminho 1): é como dar ao QualivIA uma “senha de leitura” do Digisac/Zendesk para ele ir buscar as conversas. <br>
+      <b>Chave do QualivIA</b> (caminho 2): é o contrário. O QualivIA entrega uma senha para o <b>seu</b> sistema, e o seu sistema é que manda as conversas para cá. Assim você não precisa entregar a senha da sua plataforma.</div>
+    <p>Plataformas prontas de mercado (Digisac, Zendesk, HubSpot…) <b>não</b> trazem uma opção para “colar a chave do QualivIA” e enviar sozinhas, porque cada uma só envia dados no formato dela. Para usar a chave do QualivIA com elas existem três saídas:</p>
+    <ul class="check">
+      <li><b>Conector do catálogo</b> (recomendado): usa a chave de leitura da plataforma, é o caminho mais simples e já está pronto.</li>
+      <li><b>Ferramenta de automação</b> (n8n, Make, Zapier, Power Automate): quando um atendimento encerra na plataforma, a automação pega a conversa e envia para a API QualivIA com a nossa chave. Veja <a href="#api-automacao">Automação sem programar</a>.</li>
+      <li><b>Sistema próprio ou com programador</b>: o sistema chama a API QualivIA diretamente. Veja <a href="#qualivia-api">API QualivIA</a>.</li>
+    </ul>
+  </section>
+
+  <section id="glossario" data-group="Comece aqui" data-title="Palavras técnicas explicadas">
+    <h2>Palavras técnicas, explicadas</h2>
+    <div class="tablewrap"><table><thead><tr><th>Termo</th><th>O que significa</th></tr></thead><tbody>
+      <tr><td><b>API</b></td><td>Uma “porta” pela qual dois sistemas conversam sem ninguém precisar copiar e colar. O QualivIA usa a API das plataformas para buscar conversas.</td></tr>
+      <tr><td><b>Token / chave de API</b></td><td>Uma senha longa, feita para sistemas (não para pessoas). Quem tem o token consegue acessar os dados que ele permite. Guarde como uma senha.</td></tr>
+      <tr><td><b>Client ID / Client Secret</b></td><td>Par de “usuário e senha” de um aplicativo. Usado por Zoom e Microsoft.</td></tr>
+      <tr><td><b>Webhook</b></td><td>Um aviso automático: “aconteceu algo, toma os dados”. Ex.: a plataforma avisa outro sistema quando um atendimento termina.</td></tr>
+      <tr><td><b>Transcrição</b></td><td>O texto do que foi falado numa ligação ou reunião.</td></tr>
+      <tr><td><b>Modelo de auditoria</b></td><td>A régua de qualidade: lista de critérios, pesos e o prompt (instruções) que a IA segue para dar as notas.</td></tr>
+      <tr><td><b>ID externo</b></td><td>O número ou código que a plataforma usa para um atendimento ou um atendente. O QualivIA usa para não duplicar e para saber quem atendeu.</td></tr>
+      <tr><td><b>HTTPS</b></td><td>Conexão protegida (o cadeado do navegador). Todas as integrações usam HTTPS.</td></tr>
+    </tbody></table></div>
+  </section>
+
+  <section id="passo-a-passo" data-group="Comece aqui" data-title="Conectar uma plataforma em 5 passos">
+    <h2>Conectar uma plataforma em 5 passos</h2>
+    <p class="lead">Vale para qualquer plataforma do catálogo. Os detalhes de cada uma estão logo abaixo, em “Plataformas”.</p>
+    <ol class="steps">
+      <li><b>Pegue a credencial na plataforma.</b> Cada plataforma tem um lugar para gerar o token ou a chave de acesso (veja o tópico dela). Use um usuário <b>administrador</b>.</li>
+      <li><b>Abra o QualivIA</b> como administrador: <b>Configurações › Integrações e conexões › Catálogo</b> e clique em <b>Conectar</b> na plataforma.</li>
+      <li><b>Preencha e escolha o modelo de auditoria.</b> Cole a credencial, escolha o modelo (critérios + prompt) e a frequência de importação (manual, 15 min, 1 hora ou diária).</li>
+      <li><b>Clique em “Salvar e testar”.</b> O QualivIA consulta a plataforma e mostra uma <b>prévia</b> com alguns atendimentos, <b>sem importar nada</b>. Confira se o atendente e as mensagens estão certos.</li>
+      <li><b>Clique em “Importar agora”.</b> Os atendimentos novos vão para a auditoria. Daí em diante, a importação automática traz só o que é novo.</li>
+    </ol>
+    <div class="note"><b>Associar atendentes:</b> no campo <b>Pessoas</b> da conexão, escreva uma linha por pessoa no formato <code>identificador = Nome do analista</code>. Ex.: <code>ana@empresa.com = Ana Souza</code> ou <code>+5511999990000 = Ana Souza</code>. Também dá para associar direto na auditoria, e o QualivIA lembra para as próximas.</div>
+    <div class="warn"><b>Primeira importação:</b> por padrão o QualivIA busca os últimos 7 dias (você pode mudar). Cada auditoria usa a IA e tem custo; comece com poucos dias para conferir.</div>
+  </section>
+
+  <section id="auditoria" data-group="Comece aqui" data-title="Critérios e prompt da IA">
+    <h2>Critérios e prompt da IA da sua empresa</h2>
+    <p class="lead">Quem decide como a IA avalia é a sua empresa.</p>
+    <ul class="check">
+      <li>Em <b>Modelos de auditoria</b> você cria ou edita os critérios, os pesos, o que conta como “não se aplica” e o prompt (as instruções da IA).</li>
+      <li>Já vêm prontos dois modelos editáveis: <b>Atendimento por chat e WhatsApp</b> (saudação, entendimento, clareza, cordialidade, solução, confirmação, encerramento) e <b>Ligações telefônicas</b> (apresentação, escuta, identificação do problema, procedimento, objeções, solução, confirmação, encerramento).</li>
+      <li>Em cada conexão você escolhe o modelo. Sem escolha: chat e WhatsApp usam o de atendimento, ligações usam o de ligações, e reuniões usam o modelo do setor do analista.</li>
+      <li>A IA só pode dar nota com <b>evidência literal</b> da conversa. Sem conteúdo suficiente, o registro fica como “Sem conteúdo avaliável”, e nenhuma nota é inventada.</li>
+    </ul>
+  </section>
+
+  <div class="part-title">Plataformas</div>
+  <div id="providers"></div>
+
+  <div class="part-title">API QualivIA</div>
+
+  <section id="qualivia-api" data-group="API QualivIA" data-title="Visão geral da API">
+    <h2><span class="logo img"><img src="/icon.png" alt=""></span>API QualivIA (v1) <span class="badge ok">Pronta</span></h2>
+    <p class="lead">Para o seu sistema <b>enviar</b> atendimentos, ligações, reuniões e arquivos ao QualivIA usando a <b>chave do QualivIA</b>.</p>
+    <div class="simple"><b class="t">Em palavras simples</b>Você gera uma chave no QualivIA e entrega ao programador (ou à ferramenta de automação). Toda vez que um atendimento terminar, o sistema manda a conversa para o endereço do QualivIA junto com essa chave. O QualivIA confere a chave, sabe que é a sua empresa e audita.</div>
+    <div class="tablewrap"><table><tbody>
+      <tr><th>Endereço base</th><td><code class="base">https://SEU-DOMINIO/api/v1</code></td></tr>
+      <tr><th>Autenticação</th><td><code>Authorization: Bearer qvk_…</code> (a chave identifica a empresa; nunca envie o nome da empresa no corpo)</td></tr>
+      <tr><th>Formato</th><td>JSON (UTF-8). Datas em ISO 8601, ex.: <code>2026-11-22T09:00:00-03:00</code></td></tr>
+      <tr><th>Limite</th><td>120 requisições por minuto por chave (acima disso: HTTP 429)</td></tr>
+      <tr><th>Processamento</th><td>Assíncrono: a resposta traz um <b>job</b>; consulte o job até ele terminar e depois a auditoria.</td></tr>
+      <tr><th>Sem duplicar</th><td>O par (tipo, <code>external_id</code>) identifica o registro. Mesmo conteúdo reenviado = <code>200 duplicate=true</code>. Conteúdo alterado = nova versão da auditoria.</td></tr>
+      <tr><th>Especificação</th><td><a href="/docs/integrations/openapi.yaml" target="_blank" rel="noopener">OpenAPI 3.1 (openapi.yaml)</a>, que pode ser importada no Postman ou no Insomnia</td></tr>
+    </tbody></table></div>
+    <div class="tablewrap"><table><thead><tr><th>Método</th><th>Caminho</th><th>Para quê</th></tr></thead><tbody>
+      <tr><td><span class="method post">POST</span></td><td><code>/ingestion/conversations</code></td><td>Atendimento de chat ou WhatsApp</td></tr>
+      <tr><td><span class="method post">POST</span></td><td><code>/ingestion/meetings</code></td><td>Reunião com transcrição</td></tr>
+      <tr><td><span class="method post">POST</span></td><td><code>/ingestion/calls</code></td><td>Ligação com transcrição</td></tr>
+      <tr><td><span class="method post">POST</span></td><td><code>/ingestion/files</code></td><td>Pedir um link para enviar arquivo (áudio, vídeo, transcrição)</td></tr>
+      <tr><td><span class="method put">PUT</span></td><td><code>/uploads/{token}</code></td><td>Enviar o arquivo nesse link</td></tr>
+      <tr><td><span class="method get">GET</span></td><td><code>/ingestion/jobs</code> e <code>/ingestion/jobs/{id}</code></td><td>Acompanhar o processamento</td></tr>
+      <tr><td><span class="method get">GET</span></td><td><code>/audits/{id}</code></td><td>Ler a auditoria pronta</td></tr>
+      <tr><td><span class="method get">GET</span></td><td><code>/integrations/status</code></td><td>Testar a chave</td></tr>
+      <tr><td><span class="method del">DELETE</span></td><td><code>/records/{tipo}/{external_id}</code></td><td>Excluir um registro e sua auditoria</td></tr>
+    </tbody></table></div>
+  </section>
+
+  <section id="api-chave" data-group="API QualivIA" data-title="Criar a chave">
+    <h2>Criar e guardar a chave</h2>
+    <ol class="steps">
+      <li>No QualivIA (administrador): <b>Configurações › Integrações e conexões › API QualivIA</b>.</li>
+      <li>Dê um nome (ex.: “Sistema de atendimento”), escolha a validade e as permissões: <span class="tag">ingest:write</span> enviar, <span class="tag">ingest:read</span> consultar, <span class="tag">records:delete</span> excluir.</li>
+      <li>Clique em <b>Criar chave</b> e depois em <b>Copiar chave</b>. <b>Ela aparece uma única vez</b>: o QualivIA guarda só uma impressão criptográfica, por segurança.</li>
+      <li>Use <b>Testar conexão</b> na própria janela. Entregue a chave ao programador por um canal seguro.</li>
+    </ol>
+    <div class="warn">Perdeu a chave? Crie outra e clique em <b>Revogar</b> na antiga: ela para de funcionar na hora. O botão de copiar da tabela copia só o identificador (início da chave), para você reconhecer qual é qual.</div>
+    <pre><code>curl <span class="base">https://SEU-DOMINIO/api/v1</span>/integrations/status \
+  -H "Authorization: Bearer SUA_CHAVE"</code></pre>
+  </section>
+
+  <section id="api-atendimento" data-group="API QualivIA" data-title="Enviar atendimento (chat/WhatsApp)">
+    <h2>Enviar um atendimento de chat ou WhatsApp</h2>
+    <p class="lead"><span class="method post">POST</span> <code>/ingestion/conversations</code>: envie quando o atendimento for encerrado.</p>
+    <pre><code>{
+  <span class="k">"external_id"</span>: <span class="s">"atendimento-123"</span>,          <span class="c">// obrigatório: ID do atendimento no seu sistema</span>
+  <span class="k">"type"</span>: <span class="s">"whatsapp"</span>,                       <span class="c">// "chat" ou "whatsapp"</span>
+  <span class="k">"employee_external_id"</span>: <span class="s">"func-10"</span>,           <span class="c">// ID do atendente no seu sistema</span>
+  <span class="k">"employee_name"</span>: <span class="s">"Carla Souza"</span>,             <span class="c">// nome do atendente (cria/associa o analista)</span>
+  <span class="k">"department_external_id"</span>: <span class="s">"Suporte"</span>,         <span class="c">// se igual a um setor existente, o analista novo entra nele</span>
+  <span class="k">"customer_name"</span>: <span class="s">"Cliente Exemplo"</span>,
+  <span class="k">"started_at"</span>: <span class="s">"2026-11-22T09:00:00-03:00"</span>,
+  <span class="k">"ended_at"</span>: <span class="s">"2026-11-22T09:15:00-03:00"</span>,
+  <span class="k">"tags"</span>: [<span class="s">"segunda-via"</span>], <span class="k">"csat"</span>: 5, <span class="k">"transfers"</span>: 0,
+  <span class="k">"template_id"</span>: <span class="s">"atendimento"</span>,                <span class="c">// opcional: modelo de auditoria</span>
+  <span class="k">"messages"</span>: [
+    { <span class="k">"sender_type"</span>: <span class="s">"customer"</span>, <span class="k">"timestamp"</span>: <span class="s">"2026-11-22T09:00:00-03:00"</span>, <span class="k">"text"</span>: <span class="s">"Preciso da 2ª via"</span> },
+    { <span class="k">"sender_type"</span>: <span class="s">"bot"</span>,      <span class="k">"timestamp"</span>: <span class="s">"2026-11-22T09:00:02-03:00"</span>, <span class="k">"text"</span>: <span class="s">"Aguarde um atendente"</span> },
+    { <span class="k">"sender_type"</span>: <span class="s">"employee"</span>, <span class="k">"sender_name"</span>: <span class="s">"Carla"</span>, <span class="k">"timestamp"</span>: <span class="s">"2026-11-22T09:00:40-03:00"</span>, <span class="k">"text"</span>: <span class="s">"Olá! Já envio."</span> },
+    { <span class="k">"sender_type"</span>: <span class="s">"internal"</span>, <span class="k">"timestamp"</span>: <span class="s">"2026-11-22T09:01:00-03:00"</span>, <span class="k">"text"</span>: <span class="s">"nota interna (descartada)"</span> }
+  ]
+}</code></pre>
+    <div class="tablewrap"><table><thead><tr><th>sender_type</th><th>Quem é</th></tr></thead><tbody>
+      <tr><td><code>customer</code></td><td>Cliente</td></tr><tr><td><code>employee</code></td><td>Atendente (é quem é auditado)</td></tr>
+      <tr><td><code>bot</code></td><td>Robô / URA de texto</td></tr><tr><td><code>system</code></td><td>Mensagem automática do sistema</td></tr>
+      <tr><td><code>internal</code></td><td>Nota interna: <b>retirada antes da IA</b></td></tr></tbody></table></div>
+    <p>Resposta <code>202</code> (na fila) ou <code>200</code> com <code>"duplicate": true</code> (já recebido, sem nova auditoria):</p>
+    <pre><code>{ <span class="k">"job"</span>: { <span class="k">"id"</span>: <span class="s">"j-1a2b3c4d5e6f"</span>, <span class="k">"status"</span>: <span class="s">"na_fila"</span>, <span class="k">"kind"</span>: <span class="s">"whatsapp"</span>, <span class="k">"external_id"</span>: <span class="s">"atendimento-123"</span>, <span class="k">"meeting_id"</span>: null }, <span class="k">"duplicate"</span>: false }</code></pre>
+    <p>Por padrão e-mails, telefones, CPF e CNPJ são mascarados antes da IA (<code>"mask_pii": true</code>). Máximo de 5.000 mensagens e 10 MB por envio.</p>
+  </section>
+
+  <section id="api-reuniao" data-group="API QualivIA" data-title="Enviar reunião">
+    <h2>Enviar uma reunião</h2>
+    <p class="lead"><span class="method post">POST</span> <code>/ingestion/meetings</code>: com falas separadas (<code>segments</code>, melhor) ou o texto inteiro (<code>transcript</code>).</p>
+    <pre><code>{
+  <span class="k">"external_id"</span>: <span class="s">"reuniao-889"</span>, <span class="k">"title"</span>: <span class="s">"Onboarding Cliente X"</span>,
+  <span class="k">"employee_external_id"</span>: <span class="s">"ana@empresa.com"</span>, <span class="k">"employee_name"</span>: <span class="s">"Ana Souza"</span>,
+  <span class="k">"started_at"</span>: <span class="s">"2026-11-22T14:00:00-03:00"</span>, <span class="k">"duration_seconds"</span>: 1800,
+  <span class="k">"participants"</span>: [<span class="s">"Ana Souza"</span>, <span class="s">"João (cliente)"</span>],
+  <span class="k">"segments"</span>: [
+    { <span class="k">"speaker"</span>: <span class="s">"Ana Souza"</span>, <span class="k">"start_seconds"</span>: 0,  <span class="k">"text"</span>: <span class="s">"Boa tarde, João! Hoje vamos configurar..."</span> },
+    { <span class="k">"speaker"</span>: <span class="s">"João"</span>,      <span class="k">"start_seconds"</span>: 12, <span class="k">"text"</span>: <span class="s">"Perfeito, estou com a planilha aberta."</span> }
+  ]
+}</code></pre>
+  </section>
+
+  <section id="api-ligacao" data-group="API QualivIA" data-title="Enviar ligação">
+    <h2>Enviar uma ligação</h2>
+    <p class="lead"><span class="method post">POST</span> <code>/ingestion/calls</code>: mesmo formato da reunião. Tem só a gravação, sem texto? Use <a href="#api-arquivo">envio de arquivo</a>.</p>
+    <div class="note">Ligação enviada <b>só com dados</b> (duração, números), sem transcrição, fica como “Sem conteúdo avaliável”: o QualivIA não inventa falas nem nota.</div>
+  </section>
+
+  <section id="api-arquivo" data-group="API QualivIA" data-title="Enviar arquivo (áudio, vídeo)">
+    <h2>Enviar um arquivo (áudio, vídeo ou transcrição)</h2>
+    <p class="lead">Dois passos: pedir um link seguro e enviar o arquivo nele. O link vale 15 minutos e só pode ser usado uma vez.</p>
+    <pre><code><span class="c"># 1) Pedir o link (informe o tamanho exato do arquivo em bytes)</span>
+curl -X POST <span class="base">https://SEU-DOMINIO/api/v1</span>/ingestion/files \
+  -H "Authorization: Bearer SUA_CHAVE" -H "Content-Type: application/json" \
+  -d '{"filename":"ligacao-55.mp3","size":482113,"type":"call","external_id":"ligacao-55","employee_name":"Ana Souza"}'
+
+<span class="c"># resposta: {"job_id":"j-…","upload_url":"/api/v1/uploads/…","method":"PUT","expires_in":900}</span>
+
+<span class="c"># 2) Enviar o arquivo nesse link (sem a chave)</span>
+curl -X PUT "https://SEU-DOMINIO/api/v1/uploads/…" --data-binary @ligacao-55.mp3 -H "Content-Type: application/octet-stream"</code></pre>
+    <p>Formatos: transcrições <span class="tag">.txt</span><span class="tag">.vtt</span><span class="tag">.srt</span><span class="tag">.docx</span><span class="tag">.pdf</span> · áudio/vídeo <span class="tag">.mp3</span><span class="tag">.wav</span><span class="tag">.m4a</span><span class="tag">.mp4</span><span class="tag">.mov</span><span class="tag">.webm</span><span class="tag">.mkv</span> (até 2 GB). O conteúdo é conferido: um arquivo “disfarçado” é recusado. Áudio e vídeo precisam do transcritor instalado no servidor; sem ele, o job fica “Aguardando transcrição”.</p>
+  </section>
+
+  <section id="api-consultar" data-group="API QualivIA" data-title="Consultar job e auditoria">
+    <h2>Acompanhar o processamento e ler a auditoria</h2>
+    <pre><code>curl <span class="base">https://SEU-DOMINIO/api/v1</span>/ingestion/jobs/JOB_ID -H "Authorization: Bearer SUA_CHAVE"
+curl <span class="base">https://SEU-DOMINIO/api/v1</span>/audits/MEETING_ID  -H "Authorization: Bearer SUA_CHAVE"
+curl "<span class="base">https://SEU-DOMINIO/api/v1</span>/ingestion/jobs?limit=50&amp;cursor=50" -H "Authorization: Bearer SUA_CHAVE"</code></pre>
+    <div class="tablewrap"><table><thead><tr><th>Situação do job</th><th>Significado</th></tr></thead><tbody>
+      <tr><td><code>na_fila</code> / <code>processando</code></td><td>Recebido; aguarde alguns segundos</td></tr>
+      <tr><td><code>auditada</code></td><td>Pronto: use <code>meeting_id</code> em <code>/audits/{id}</code></td></tr>
+      <tr><td><code>sem_conteudo</code></td><td>Conversa curta demais para avaliar (ou ligação sem transcrição)</td></tr>
+      <tr><td><code>aguardando_ia</code></td><td>A IA não está configurada no servidor; reenvie depois</td></tr>
+      <tr><td><code>aguardando_upload</code> / <code>aguardando_transcricao</code></td><td>Falta enviar o arquivo / falta transcrever o áudio</td></tr>
+      <tr><td><code>erro</code></td><td>Veja o campo <code>error</code>; reenviar o mesmo registro reprocessa</td></tr>
+    </tbody></table></div>
+    <p>A auditoria traz: nota, cobertura, critérios (0, 1, 2 ou “não se aplica”), evidência literal de cada critério, parecer, pontos fortes e pontos de melhoria.</p>
+  </section>
+
+  <section id="api-excluir" data-group="API QualivIA" data-title="Excluir registros (LGPD)">
+    <h2>Excluir um registro</h2>
+    <p class="lead"><span class="method del">DELETE</span> <code>/records/{tipo}/{external_id}</code>: precisa da permissão <span class="tag">records:delete</span>. Apaga o registro e a auditoria (pedido de exclusão de titular, por exemplo).</p>
+    <pre><code>curl -X DELETE <span class="base">https://SEU-DOMINIO/api/v1</span>/records/whatsapp/atendimento-123 -H "Authorization: Bearer SUA_CHAVE"</code></pre>
+  </section>
+
+  <section id="api-erros" data-group="API QualivIA" data-title="Erros da API">
+    <h2>Erros da API</h2>
+    <p class="lead">Formato: <code>{"error": {"code": "...", "message": "..."}}</code>. A mensagem está em português.</p>
+    <div class="tablewrap"><table><thead><tr><th>HTTP</th><th>code</th><th>O que fazer</th></tr></thead><tbody>
+      <tr><td>400</td><td><code>invalid_json</code> / <code>invalid_payload</code> / <code>invalid_file</code></td><td>Corrija o campo indicado na mensagem</td></tr>
+      <tr><td>401</td><td><code>unauthorized</code></td><td>Chave ausente, errada, vencida ou revogada</td></tr>
+      <tr><td>403</td><td><code>forbidden</code> / <code>tenant_suspended</code> / <code>upload_forbidden</code></td><td>Chave sem a permissão; empresa suspensa; link de envio usado ou vencido</td></tr>
+      <tr><td>404</td><td><code>not_found</code></td><td>ID inexistente (ou de outra empresa)</td></tr>
+      <tr><td>413</td><td><code>payload_too_large</code></td><td>Acima de 10 MB: use o envio de arquivo</td></tr>
+      <tr><td>429</td><td><code>rate_limited</code></td><td>Mais de 120 por minuto: espere e reenvie</td></tr>
+      <tr><td>500</td><td><code>internal_error</code></td><td>Reenvie; se persistir, fale com o suporte</td></tr>
+    </tbody></table></div>
+  </section>
+
+  <section id="api-exemplos" data-group="API QualivIA" data-title="Exemplos de código">
+    <h2>Exemplos prontos</h2>
+    <h3>Python</h3>
+    <pre><code>import time, requests
+BASE = "<span class="base">https://SEU-DOMINIO/api/v1</span>"
+H = {"Authorization": "Bearer SUA_CHAVE"}
+atendimento = {"external_id": "atendimento-123", "type": "whatsapp", "employee_name": "Carla Souza",
+               "messages": [{"sender_type": "customer", "timestamp": "2026-11-22T09:00:00-03:00", "text": "Preciso de ajuda"},
+                            {"sender_type": "employee", "timestamp": "2026-11-22T09:00:40-03:00", "text": "Olá! Vou verificar."}]}
+job = requests.post(f"{BASE}/ingestion/conversations", json=atendimento, headers=H, timeout=30).json()["job"]
+while job["status"] in ("na_fila", "processando"):
+    time.sleep(3); job = requests.get(f"{BASE}/ingestion/jobs/{job['id']}", headers=H, timeout=30).json()["job"]
+print(job["status"], job.get("error") or "")</code></pre>
+    <h3>JavaScript / TypeScript (Node 18+)</h3>
+    <pre><code>const BASE = "<span class="base">https://SEU-DOMINIO/api/v1</span>";
+const headers = { Authorization: "Bearer SUA_CHAVE", "Content-Type": "application/json" };
+const res = await fetch(`${BASE}/ingestion/conversations`, { method: "POST", headers, body: JSON.stringify({
+  external_id: "atendimento-123", type: "chat", employee_name: "Carla Souza",
+  messages: [{ sender_type: "customer", timestamp: "2026-11-22T09:00:00-03:00", text: "Preciso de ajuda" },
+             { sender_type: "employee", timestamp: "2026-11-22T09:00:40-03:00", text: "Olá! Vou verificar." }] }) });
+console.log(res.status, await res.json());</code></pre>
+  </section>
+
+  <section id="api-automacao" data-group="API QualivIA" data-title="Automação sem programar (n8n, Make, Zapier)">
+    <h2>Automação sem programar (n8n, Make, Zapier, Power Automate)</h2>
+    <div class="simple"><b class="t">Em palavras simples</b>Essas ferramentas funcionam como “se acontecer isto, faça aquilo”. Exemplo: <i>se</i> um atendimento for encerrado na sua plataforma, <i>então</i> envie a conversa para o QualivIA com a chave do QualivIA.</div>
+    <ol class="steps">
+      <li><b>Gatilho:</b> use o evento de “atendimento/ticket encerrado” da sua plataforma (webhook dela ou o conector pronto da ferramenta).</li>
+      <li><b>Buscar mensagens:</b> se o gatilho não trouxer a conversa inteira, adicione um passo que busca as mensagens do atendimento.</li>
+      <li><b>Montar o JSON:</b> transforme cada mensagem em <code>{sender_type, timestamp, text}</code> (veja <a href="#api-atendimento">Enviar atendimento</a>).</li>
+      <li><b>Enviar:</b> passo “HTTP Request”: método <b>POST</b>, URL <code class="base-full">https://SEU-DOMINIO/api/v1/ingestion/conversations</code>, cabeçalho <code>Authorization</code> = <code>Bearer SUA_CHAVE</code>, corpo JSON.</li>
+      <li><b>Testar:</b> encerre um atendimento de teste e confira em <b>Integrações › Atividade e consumo</b>.</li>
+    </ol>
+  </section>
+
+  <section id="api-openapi" data-group="API QualivIA" data-title="Especificação OpenAPI">
+    <h2>Especificação OpenAPI 3.1</h2>
+    <p>Para desenvolvedores: <a href="/docs/integrations/openapi.yaml" target="_blank" rel="noopener">baixar openapi.yaml</a>. Importe no Postman, no Insomnia ou no Swagger Editor para ver todos os campos e testar as chamadas.</p>
+  </section>
+
+  <div class="part-title">Segurança e privacidade</div>
+
+  <section id="seguranca" data-group="Segurança" data-title="Segurança">
+    <h2>Segurança</h2>
+    <ul class="check">
+      <li><b>Cada empresa isolada:</b> banco de dados e arquivos separados. O servidor confere a empresa em toda requisição; não depende da tela.</li>
+      <li><b>Senhas e tokens das plataformas</b> ficam criptografados no servidor e nunca voltam para a tela (ao editar, deixe em branco para manter).</li>
+      <li><b>Chaves da API QualivIA</b> guardadas só como impressão criptográfica (SHA-256), mostradas uma vez, com validade e revogação imediata.</li>
+      <li><b>Somente leitura:</b> os conectores só leem conversas e gravações; nada é alterado nas suas plataformas.</li>
+      <li><b>Conexões protegidas (HTTPS)</b>, endereços internos bloqueados e arquivos conferidos pelo conteúdo.</li>
+      <li>Use credenciais com a <b>menor permissão possível</b> (indicada em cada plataforma).</li>
+    </ul>
+  </section>
+
+  <section id="lgpd" data-group="Segurança" data-title="LGPD e privacidade">
+    <h2>LGPD e privacidade</h2>
+    <ul class="check">
+      <li>Notas internas são descartadas; e-mails, telefones, CPF e CNPJ são mascarados antes de ir para a IA.</li>
+      <li>A IA (OpenAI) é chamada sem armazenamento da conversa pelo fornecedor para treino (<code>store: false</code>).</li>
+      <li>Exclusão por registro pela API (<a href="#api-excluir">DELETE</a>) e exclusão da conexão (apaga a credencial).</li>
+      <li>Revisão humana: toda auditoria pode ser revisada, ter nota ajustada ou desconsiderada pela supervisão.</li>
+      <li>Papéis: a empresa cliente é a <b>controladora</b> dos dados; o QualivIA atua como <b>operador</b>. Defina base legal e finalidade com o seu jurídico.</li>
+    </ul>
+  </section>
+
+  <div class="part-title">Ajuda</div>
+
+  <section id="problemas" data-group="Ajuda" data-title="Algo deu errado">
+    <h2>Algo deu errado? Veja aqui</h2>
+    <div class="tablewrap"><table><thead><tr><th>O que aparece</th><th>Por que acontece</th><th>Como resolver</th></tr></thead><tbody>
+      <tr><td>“recusou a credencial (HTTP 401/403)”</td><td>Token errado, vencido, apagado ou sem permissão</td><td>Gere um novo token com usuário administrador e edite a conexão</td></tr>
+      <tr><td>“recurso não encontrado (HTTP 404)”</td><td>Endereço, subdomínio, pasta ou ID digitado errado</td><td>Confira o endereço exatamente como aparece no navegador</td></tr>
+      <tr><td>“limitou as requisições (HTTP 429)”</td><td>Muitas consultas seguidas</td><td>Nada a fazer: a próxima execução continua de onde parou</td></tr>
+      <tr><td>“Sem responsável identificado”</td><td>A plataforma não informou o atendente, ou ele não foi associado</td><td>Associe na auditoria (fica lembrado) ou preencha “Pessoas” na conexão</td></tr>
+      <tr><td>“Aguardando IA”</td><td>A chave da OpenAI não está configurada no servidor</td><td>Peça ao responsável pelo servidor para preencher <code>OPENAI_API_KEY</code></td></tr>
+      <tr><td>“Aguardando transcrição”</td><td>Gravação sem texto e transcrição desligada (ou arquivo acima de 25 MB)</td><td>Ative “Transcrever áudio com a OpenAI” na conexão</td></tr>
+      <tr><td>“Sem conteúdo avaliável”</td><td>Conversa muito curta ou só mensagens automáticas</td><td>Normal: não há o que auditar</td></tr>
+      <tr><td>Prévia vazia (0 registros)</td><td>Nenhum atendimento encerrado no período</td><td>Aumente “buscar os últimos (dias)” ou encerre um atendimento de teste</td></tr>
+    </tbody></table></div>
+  </section>
+
+  <section id="custos" data-group="Ajuda" data-title="Custos">
+    <h2>Custos</h2>
+    <ul class="check">
+      <li><b>Auditoria por IA:</b> cada auditoria consome tokens da OpenAI. O consumo aparece em <b>Integrações › Atividade e consumo</b>.</li>
+      <li><b>Transcrição de áudio</b> (ligações e gravações sem texto): cobrada por minuto pela OpenAI. É opcional em cada conexão.</li>
+      <li><b>Plataformas:</b> algumas exigem plano com API (ex.: gravação em nuvem no Zoom, transcrição no Teams). Consulte o seu plano.</li>
+    </ul>
+  </section>
+
+  <section id="faq" data-group="Ajuda" data-title="Perguntas frequentes">
+    <h2>Perguntas frequentes</h2>
+    <details><summary>O QualivIA altera algo na minha plataforma?</summary><div>Não. Os conectores só leem conversas e gravações.</div></details>
+    <details><summary>Importar duas vezes duplica as auditorias?</summary><div>Não. Cada atendimento é identificado pelo ID da plataforma; só há nova auditoria se o conteúdo mudar.</div></details>
+    <details><summary>Atendimentos ainda abertos são auditados?</summary><div>Não por padrão: os conectores de chat importam apenas atendimentos encerrados (há uma opção para mudar onde a plataforma permite).</div></details>
+    <details><summary>Posso usar critérios diferentes para cada canal?</summary><div>Sim. Cada conexão tem seu modelo de auditoria; crie quantos modelos quiser em Modelos de auditoria.</div></details>
+    <details><summary>Minha plataforma não está na lista. E agora?</summary><div>Use a <a href="#custom-rest">API Personalizada</a> (se ela tiver API de consulta) ou a <a href="#qualivia-api">API QualivIA</a> com uma <a href="#api-automacao">automação</a>.</div></details>
+  </section>
+
+  <footer>QualivIA · Auditoria Inteligente de Performance · JVR Soluções</footer>
+</main>
+</div>
+<script src="/brand-icons.js"></script>
+<script>
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const STATUS = {pronto: ['Pronta', 'ok'], beta: ['Disponível · validar com conta real', 'mid'], parcial: ['Disponível com limitações', 'mid']};
+// Conteúdo de cada plataforma. "simple" = explicação para leigos; "steps" = passo a passo; "tech" = detalhes técnicos.
+const P = [
+ {id: 'digisac', name: 'Digisac', cat: 'WhatsApp e atendimento', status: 'beta',
+  simple: 'O QualivIA lê os atendimentos encerrados do seu Digisac (WhatsApp e outros canais) e audita cada um, sabendo qual atendente atendeu.',
+  need: ['Acesso de <b>administrador</b> no Digisac', 'O endereço do seu Digisac (o mesmo que você usa para entrar)'],
+  steps: ['Entre no Digisac com um usuário <b>administrador</b>.', 'Clique no seu nome/foto (menu do usuário) › <b>Conta</b> › <b>API</b> › <b>Tokens de acesso pessoal</b>.', 'Clique em <b>Gerar token</b>. Em validade, escolha “Não expirar” ou um prazo longo.', '<b>Copie o token na hora</b>: o Digisac mostra uma única vez.', 'No QualivIA: Integrações › Catálogo › Digisac › <b>Conectar</b>. Cole o endereço (ex.: <code>https://suaempresa.digisac.app</code>) e o token, escolha o canal e o modelo de auditoria.', 'Clique em <b>Salvar e testar</b>, confira a prévia e depois <b>Importar agora</b>.'],
+  imports: ['Atendimentos (tickets) encerrados desde a última importação', 'Mensagens de cliente, atendente e robô, em ordem', 'Atendente responsável (pelo usuário do Digisac)', 'Fora da auditoria: comentários internos e registros automáticos de abertura, fechamento e transferência'],
+  tech: '<p>Autenticação <code>Authorization: Bearer {token pessoal}</code>. Endpoints <code>GET /api/v1/tickets</code> (ou <code>/v1</code>, detectado automaticamente) com <code>where[isOpen]=false</code>, <code>where[updatedAt][$gte]</code>, <code>order</code>, <code>limit</code>, <code>page</code>; <code>GET /messages?where[ticketId]=…</code>; <code>GET /users</code> (nomes). Mensagens: <code>type</code> chat/comment/ticket, <code>isFromMe</code>, <code>isFromBot</code>, <code>userId</code>, <code>timestamp</code>. O token herda as permissões do usuário que o criou; token de operador pode não listar tudo.</p><p>Fontes: documentação de conectores de terceiros (Nekt) e bibliotecas públicas; a referência oficial do Digisac não está publicada de forma legível. Por isso: teste com “Salvar e testar” antes de importar.</p>',
+  problems: ['<b>401/403:</b> token apagado/vencido ou criado por usuário não administrador.', '<b>Prévia sem nomes de atendente:</b> o token não pode listar usuários; preencha “Pessoas” (ID do usuário do Digisac = nome).']},
+ {id: 'zendesk', name: 'Zendesk', cat: 'Chat e suporte', status: 'beta',
+  simple: 'O QualivIA lê os tickets resolvidos do Zendesk, com todas as respostas públicas, e audita o atendente responsável.',
+  need: ['Perfil de <b>administrador</b> no Zendesk', 'O subdomínio da conta (o “suaempresa” de suaempresa.zendesk.com)'],
+  steps: ['No Zendesk: <b>Admin Center › Apps e integrações › APIs › API do Zendesk</b>.', 'Ative <b>Acesso por token</b> e clique em <b>Adicionar token de API</b>. Copie o token.', 'No QualivIA: Conectar Zendesk. Informe o subdomínio, o <b>e-mail do administrador</b> e o token.', 'Salvar e testar › conferir a prévia › Importar agora.'],
+  imports: ['Tickets resolvidos/fechados (opção ajustável)', 'Comentários públicos do cliente e dos agentes', 'Responsável = agente atribuído ao ticket', 'Comentários privados ficam fora'],
+  tech: '<p><code>GET https://{sub}.zendesk.com/api/v2/incremental/tickets/cursor</code> (start_time na 1ª vez; depois cursor), <code>GET /api/v2/tickets/{id}/comments</code>, <code>GET /api/v2/users/show_many?ids=</code>. Basic <code>{e-mail}/token:{token}</code>. Exportação incremental: só administradores, 10 req/min.</p>',
+  problems: ['<b>403:</b> o e-mail informado não é administrador.', '<b>429:</b> limite de 10 req/min da exportação; a próxima execução continua.']},
+ {id: 'freshdesk', name: 'Freshdesk', cat: 'Chat e suporte', status: 'beta',
+  simple: 'O QualivIA lê os tickets resolvidos do Freshdesk e suas conversas, e audita o agente responsável.',
+  need: ['Usuário agente/administrador', 'O domínio (o “suaempresa” de suaempresa.freshdesk.com)'],
+  steps: ['No Freshdesk: clique na sua foto › <b>Configurações do perfil</b>.', 'Copie <b>Sua chave de API</b> (lado direito).', 'No QualivIA: Conectar Freshdesk, informe domínio e chave.', 'Salvar e testar › Importar agora.'],
+  imports: ['Tickets resolvidos (4) e fechados (5)', 'Descrição inicial e respostas', 'Responsável = agente do ticket', 'Notas privadas ficam fora'],
+  tech: '<p><code>GET https://{dom}.freshdesk.com/api/v2/tickets?updated_since=&amp;per_page=100&amp;page=</code>, <code>GET /tickets/{id}/conversations</code>, <code>GET /agents/{id}</code>. Basic <code>{chave}:X</code>.</p>', problems: []},
+ {id: 'intercom', name: 'Intercom', cat: 'Chat e suporte', status: 'beta',
+  simple: 'O QualivIA lê as conversas encerradas do Intercom e audita o atendente.',
+  need: ['Acesso ao Developer Hub do Intercom'],
+  steps: ['Acesse <b>Developer Hub</b> › crie/abra um app interno.', 'Em <b>Authentication</b>, copie o <b>Access Token</b> (permissão de leitura de conversas).', 'No QualivIA: Conectar Intercom e cole o token.', 'Salvar e testar › Importar agora.'],
+  imports: ['Conversas encerradas', 'Mensagens do cliente, do atendente e do bot', 'Notas internas ficam fora'],
+  tech: '<p><code>POST https://api.intercom.io/conversations/search</code> (updated_at &gt; última execução) e <code>GET /conversations/{id}?per_page=500</code>. Bearer.</p>', problems: []},
+ {id: 'hubspot', name: 'HubSpot', cat: 'Chat e suporte', status: 'beta',
+  simple: 'O QualivIA lê as conversas da caixa de entrada do HubSpot (chat, e-mail e WhatsApp conectados) e audita o usuário que atendeu.',
+  need: ['Superadministrador do HubSpot'],
+  steps: ['No HubSpot: <b>Configurações › Integrações › Aplicativos privados</b> › Criar aplicativo privado.', 'Em <b>Escopos</b>, marque <code>conversations.read</code>.', 'Crie e copie o <b>token</b>.', 'No QualivIA: Conectar HubSpot e cole o token › Salvar e testar.'],
+  imports: ['Conversas fechadas', 'Mensagens de visitante (cliente) e de usuários (atendentes)', 'Comentários internos ficam fora'],
+  tech: '<p><code>GET https://api.hubspot.com/conversations/v3/conversations/threads</code> e <code>/threads/{id}/messages</code>. Remetente <code>A-</code> = atendente, <code>V-</code> = visitante.</p>', problems: []},
+ {id: 'zoom', name: 'Zoom', cat: 'Reuniões e vídeos', status: 'beta',
+  simple: 'O QualivIA busca as gravações em nuvem do Zoom. Se houver transcrição, usa o texto com o nome de quem falou; se não, transcreve o áudio.',
+  need: ['Administrador da conta Zoom', 'Gravação em nuvem habilitada (plano pago do Zoom)'],
+  steps: ['Acesse <b>marketplace.zoom.us</b> › <b>Develop › Build App</b> › <b>Server-to-Server OAuth</b>.', 'Copie <b>Account ID</b>, <b>Client ID</b> e <b>Client Secret</b>.', 'Em <b>Scopes</b>, adicione leitura de gravações (<code>cloud_recording:read:list_user_recordings:admin</code> ou <code>recording:read:admin</code>) e <b>ative</b> o app.', 'No QualivIA: Conectar Zoom, cole os dados e liste os e-mails dos usuários a auditar.', 'Em “Pessoas”, ligue cada e-mail ao analista (ex.: <code>ana@empresa.com = Ana Souza</code>).'],
+  imports: ['Gravações em nuvem dos usuários informados', 'Transcrição (VTT) com falas e tempos; sem ela, áudio transcrito'],
+  tech: '<p>Token <code>POST https://zoom.us/oauth/token?grant_type=account_credentials&amp;account_id=…</code> (Basic). <code>GET https://api.zoom.us/v2/users/{user}/recordings?from=&amp;to=</code> (janelas de até 1 mês). Download com Bearer.</p>', problems: ['<b>Nenhuma gravação:</b> o usuário não grava em nuvem ou o escopo não foi adicionado.']},
+ {id: 'microsoft-teams', name: 'Microsoft Teams', cat: 'Reuniões e vídeos', status: 'beta',
+  simple: 'O QualivIA lê as transcrições das reuniões do Teams dos organizadores escolhidos, com o nome de quem falou.',
+  need: ['Administrador global do Microsoft 365 (para dar o consentimento)', 'Transcrição habilitada nas reuniões do Teams'],
+  steps: ['No <b>portal do Microsoft Entra</b>: Registros de aplicativo › Novo registro.', 'Em <b>Permissões de API</b> › Microsoft Graph › <b>Permissões de aplicativo</b>: <code>OnlineMeetingTranscript.Read.All</code> e <code>User.Read.All</code>. Clique em <b>Conceder consentimento do administrador</b>.', 'Em <b>Certificados e segredos</b>, crie um segredo e copie o <b>Valor</b>. Copie também o <b>ID do aplicativo (cliente)</b> e o <b>ID do diretório (locatário)</b>.', 'Peça ao administrador do Teams para criar a <b>política de acesso de aplicativo</b> (application access policy) liberando o app para os organizadores.', 'No QualivIA: Conectar Teams, cole os dados e informe os e-mails dos organizadores.'],
+  imports: ['Transcrições das reuniões agendadas pelos organizadores', 'Reuniões de canal não são cobertas'],
+  tech: '<p>Client credentials em <code>login.microsoftonline.com/{tenant}/oauth2/v2.0/token</code>. <code>GET /v1.0/users/{id}/onlineMeetings/getAllTranscripts(meetingOrganizerUserId=…,startDateTime=…)</code>; conteúdo <code>…/transcripts/{id}/content?$format=text/vtt</code> (sem atribuição de falantes, usa texto simples).</p>', problems: ['<b>403:</b> falta a política de acesso de aplicativo ou o consentimento.']},
+ {id: 'google-meet', name: 'Google Meet', cat: 'Reuniões e vídeos', status: 'parcial',
+  simple: 'As gravações e transcrições do Meet ficam salvas no Google Drive. O QualivIA lê essas pastas e audita cada reunião.',
+  need: ['Google Workspace com gravação e/ou transcrição ativas', 'Conexão com o Google Drive feita no QualivIA'],
+  steps: ['Ative gravação/transcrição nas reuniões do Meet.', 'No QualivIA: <b>Configurações › Google Drive</b> › Conectar com Google › escolha a pasta principal (uma subpasta por analista).', 'Clique em <b>Sincronizar agora</b>.'],
+  imports: ['Vídeo e transcrição/“Anotações do Gemini” pareados pelo horário'], tech: '<p>Via Google Drive API v3. A Google Meet REST API (conferenceRecords) não é usada.</p>', problems: []},
+ {id: 'google-drive', name: 'Google Drive', cat: 'Armazenamento', status: 'pronto',
+  simple: 'Coloque as gravações e transcrições numa pasta do Drive (uma subpasta por analista) e o QualivIA audita sozinho.',
+  need: ['Conta Google com acesso à pasta'],
+  steps: ['No QualivIA: <b>Configurações › Google Drive</b> › <b>Conectar com Google</b>.', 'Informe a pasta principal; dentro dela, uma pasta com o nome de cada analista.', 'O QualivIA verifica novidades sozinho; ou clique em Sincronizar agora.'],
+  imports: ['Transcrições (Docs, TXT, VTT, SRT, PDF, DOCX) e vídeos'], tech: '<p>OAuth 2.0 com PKCE; Drive API v3 (files.list, files.get, files.export, changes).</p>', problems: []},
+ {id: 'onedrive', name: 'OneDrive / SharePoint', cat: 'Armazenamento', status: 'beta',
+  simple: 'Igual ao Drive, mas no OneDrive ou numa biblioteca do SharePoint: uma pasta com subpastas por analista.',
+  need: ['Administrador do Microsoft 365'],
+  steps: ['Registre um app no Microsoft Entra (como no Teams) com a permissão de aplicativo <code>Files.Read.All</code> e consentimento.', 'No QualivIA: Conectar OneDrive. Informe o e-mail do dono do OneDrive (ou o ID do drive do SharePoint) e a pasta.'],
+  imports: ['Transcrições e áudios/vídeos (até 25 MB para transcrever)'], tech: '<p><code>GET /v1.0/drives/{drive}/root:/{pasta}:/children</code>, <code>/items/{id}/children</code>, <code>/items/{id}/content</code>.</p>', problems: []},
+ {id: 'dropbox', name: 'Dropbox', cat: 'Armazenamento', status: 'beta',
+  simple: 'Uma pasta do Dropbox com subpastas por analista. O QualivIA lê os arquivos novos e audita.',
+  need: ['Conta Dropbox com acesso à pasta'],
+  steps: ['Em <b>dropbox.com/developers</b> › App Console › Create app (Scoped access).', 'Em <b>Permissions</b>, marque <code>files.metadata.read</code> e <code>files.content.read</code>.', 'Copie <b>App key</b> e <b>App secret</b> e salve a conexão no QualivIA.', 'Clique no <b>link de autorização</b> que aparece na tela, permita, copie o código e cole em “Código de autorização”. Salve de novo.'],
+  imports: ['Transcrições e áudios/vídeos'], tech: '<p>Refresh token (offline) em <code>api.dropboxapi.com/oauth2/token</code>; <code>/2/files/list_folder</code> (recursivo) e <code>content.dropboxapi.com/2/files/download</code>.</p>', problems: []},
+ {id: 's3', name: 'Amazon S3 / Google Cloud Storage', cat: 'Armazenamento', status: 'beta',
+  simple: 'Para empresas que guardam gravações de ligações num “bucket” (ex.: Amazon Connect). O QualivIA lê os arquivos novos, transcreve e audita.',
+  need: ['Credencial de leitura do bucket (Access Key e Secret Key)'],
+  steps: ['Crie um usuário/credencial com <b>somente</b> <code>s3:ListBucket</code> e <code>s3:GetObject</code> no bucket.', 'No QualivIA: Conectar S3. Informe bucket, região (ex.: <code>sa-east-1</code>), prefixo/pasta e as chaves.', 'Organize por subpasta com o nome do analista, ou use “Pessoas”.'],
+  imports: ['Áudios e transcrições do prefixo'], tech: '<p>ListObjectsV2 + GetObject com AWS Signature V4. GCS via chaves HMAC (detalhes de interoperabilidade não verificados).</p>', problems: []},
+ {id: 'twilio', name: 'Twilio', cat: 'Ligações e telefonia', status: 'beta',
+  simple: 'O QualivIA pega as gravações das ligações do Twilio, transforma em texto e audita o atendente.',
+  need: ['Account SID e Auth Token (ou API Key)', 'Gravação de chamadas ativa'],
+  steps: ['No <b>Console da Twilio</b>, copie o <b>Account SID</b> e o <b>Auth Token</b> (ou crie uma API Key).', 'No QualivIA: Conectar Twilio e cole os dados. Deixe “Transcrever áudio com a OpenAI” ligado.', 'Em “Pessoas”, ligue o número de cada atendente ao nome (ex.: <code>+5511999990000 = Ana</code>).'],
+  imports: ['Gravações concluídas, com número de origem/destino e duração'], tech: '<p><code>GET /2010-04-01/Accounts/{SID}/Recordings.json</code>, <code>/Calls/{CallSid}.json</code>, mídia <code>/Recordings/{Sid}.mp3</code>. Basic.</p>', problems: []},
+ {id: 'aircall', name: 'Aircall', cat: 'Ligações e telefonia', status: 'beta',
+  simple: 'O QualivIA pega as ligações gravadas do Aircall, já sabendo qual atendente falou, transcreve e audita.',
+  need: ['Administrador do Aircall'],
+  steps: ['No Aircall Dashboard: <b>Integrações › API Keys</b> › Gerar chave.', 'Copie <b>API ID</b> e <b>API Token</b>.', 'No QualivIA: Conectar Aircall e cole os dados.'],
+  imports: ['Ligações com gravação, atendente e duração'], tech: '<p><code>GET https://api.aircall.io/v1/calls?from=&amp;order=asc&amp;per_page=50</code>, Basic. O link da gravação vale 1 hora: baixado na mesma execução.</p>', problems: []},
+ {id: 'upload', name: 'Upload de arquivos', cat: 'Armazenamento', status: 'pronto',
+  simple: 'Envie manualmente uma transcrição ou gravação pelo próprio QualivIA.', need: [],
+  steps: ['No QualivIA, clique em <b>Nova auditoria</b>.', 'Escolha o analista e o arquivo (TXT, VTT, SRT, PDF, DOCX, MP4, MP3…).'], imports: [], tech: '', problems: []},
+ {id: 'custom-rest', name: 'API Personalizada (REST)', cat: 'API personalizada', status: 'parcial',
+  simple: 'Para sistemas que não estão no catálogo mas têm uma API de consulta: você diz ao QualivIA onde ficam a lista de atendimentos, as mensagens e o atendente.',
+  need: ['Endereço HTTPS público da API do seu sistema', 'Credencial (API Key, Bearer ou usuário/senha)'],
+  steps: ['Em Integrações › Conexões › <b>＋ API personalizada</b>.', 'Informe a URL que lista os atendimentos e a autenticação.', 'Preencha o <b>mapeamento</b>: o caminho de cada campo na resposta (ex.: <code>data.items</code>, <code>agent.name</code>, <code>messages</code>).', 'Informe quais valores indicam cliente e atendente no campo “quem enviou”.', 'Salvar e testar: a prévia mostra a conversa já convertida.'],
+  imports: ['Até 500 atendimentos por consulta'], tech: '<p>Só HTTPS na porta 443, sem IP e sem redes internas; sem redirecionamentos; resposta até 5 MB. OAuth 2.0 ainda não suportado.</p>', problems: []},
+];
+const list = (a, cls) => a && a.length ? `<ul class="${cls || 'check'}">${a.map(x => `<li>${x}</li>`).join('')}</ul>` : '';
+document.getElementById('providers').innerHTML = P.map(p => { const st = STATUS[p.status];
+  return `<section id="${p.id}" data-group="Plataformas" data-title="${esc(p.name)}">
+    <h2>${brandIcon(p.id, p.name).replace('int-logo brand', 'logo').replace('int-logo', 'logo')}${esc(p.name)} <span class="badge ${st[1]}">${st[0]}</span></h2>
+    <p class="lead">${esc(p.cat)}</p>
+    <div class="simple"><b class="t">Em palavras simples</b>${p.simple}</div>
+    ${p.need.length ? `<h3>Você vai precisar de</h3>${list(p.need)}` : ''}
+    <h3>Passo a passo</h3><ol class="steps">${p.steps.map(s => `<li>${s}</li>`).join('')}</ol>
+    ${p.imports.length ? `<h3>O que entra na auditoria</h3>${list(p.imports)}` : ''}
+    ${p.status === 'beta' ? '<div class="warn">' + (p.id === 'digisac' ? 'Feito com base em fontes públicas da API do Digisac (a referência oficial não é publicada) e testado com dados simulados.' : 'Feito conforme a documentação oficial da plataforma e testado com dados simulados.') + ' Ainda não validado com uma conta real: use <b>Salvar e testar</b> e confira a prévia antes de importar.</div>' : ''}
+    ${p.problems.length ? `<h3>Problemas comuns</h3>${list(p.problems, 'alert')}` : ''}
+    ${p.tech ? `<details><summary>Detalhes técnicos (para quem vai configurar)</summary><div>${p.tech}</div></details>` : ''}
+  </section>`; }).join('');
+
+// Endereço real nos exemplos
+document.querySelectorAll('.base').forEach(e => e.textContent = location.origin + '/api/v1');
+document.querySelectorAll('.base-full').forEach(e => e.textContent = location.origin + '/api/v1/ingestion/conversations');
+// Botão copiar nos blocos de código
+document.querySelectorAll('pre').forEach(pre => { const b = document.createElement('button'); b.className = 'copy'; b.textContent = 'Copiar';
+  b.onclick = () => navigator.clipboard.writeText(pre.querySelector('code').innerText).then(() => { b.textContent = 'Copiado ✓'; setTimeout(() => b.textContent = 'Copiar', 1500); }); pre.appendChild(b); });
+// Menu lateral gerado a partir das seções
+const secs = [...document.querySelectorAll('section[data-group]')], groups = {};
+secs.forEach(s => (groups[s.dataset.group] = groups[s.dataset.group] || []).push(s));
+document.getElementById('nav').innerHTML = Object.entries(groups).map(([g, ss]) => `<div class="navgroup"><h4>${esc(g)}</h4>${ss.map(s => {
+  const icon = g === 'Plataformas' && typeof BRAND_ICONS !== 'undefined' && BRAND_ICONS[s.id] && !BRAND_ICONS[s.id].img ? `<span class="dot" style="background:${BRAND_ICONS[s.id].bg}">${BRAND_ICONS[s.id].fill ? `<svg viewBox="0 0 24 24" fill="#fff"><path d="${BRAND_ICONS[s.id].fill}"/></svg>` : `<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${BRAND_ICONS[s.id].stroke}</svg>`}</span>` : '';
+  return `<a href="#${s.id}" data-id="${s.id}">${icon}${esc(s.dataset.title)}</a>`; }).join('')}</div>`).join('');
+// Destaque do tópico atual
+const links = [...document.querySelectorAll('#nav a')];
+const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { links.forEach(a => a.classList.toggle('active', a.dataset.id === e.target.id)); } }), {rootMargin: '-20% 0px -70% 0px'});
+secs.forEach(s => obs.observe(s));
+// Busca
+document.getElementById('search').oninput = e => { const q = e.target.value.trim().toLowerCase(); let n = 0;
+  links.forEach(a => { const s = document.getElementById(a.dataset.id); const hit = !q || s.innerText.toLowerCase().includes(q); a.style.display = hit ? '' : 'none'; n += hit; });
+  document.querySelectorAll('.navgroup').forEach(g => g.style.display = [...g.querySelectorAll('a')].some(a => a.style.display !== 'none') ? '' : 'none');
+  document.getElementById('noResults').style.display = n ? 'none' : 'block'; };
+// Ir direto ao tópico pedido (vindo do botão "Ver documentação")
+function focusHash(e) { const t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (!t) return; t.scrollIntoView({behavior: e ? 'smooth' : 'instant', block: 'start'}); if (t.tagName === 'SECTION') { t.classList.add('found'); setTimeout(() => t.classList.remove('found'), 2200); } }
+addEventListener('hashchange', focusHash); requestAnimationFrame(() => focusHash());
+document.getElementById('themeBtn').onclick = () => window.toggleTheme && toggleTheme();
+document.getElementById('menuBtn').onclick = () => document.getElementById('side').classList.toggle('open');
+document.getElementById('nav').onclick = e => { if (e.target.closest('a')) document.getElementById('side').classList.remove('open'); };
+</script>
+</body>
+</html>

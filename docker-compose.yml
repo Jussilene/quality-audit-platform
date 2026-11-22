@@ -1,0 +1,13 @@
+services:
+  auditoria:
+    build: .
+    container_name: auditoria
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      HOST: 0.0.0.0
+    ports:
+      - "3000:3000"
+    volumes:
+      # Persistência: banco, vídeos, transcrições e conexão com o Google.
+      - ./data:/app/data
